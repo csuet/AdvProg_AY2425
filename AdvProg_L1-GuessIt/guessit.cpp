@@ -1,115 +1,80 @@
 #include <iostream>
 #include <cstdlib>
 #include <ctime>
-#include "guessit.h"
-
 using namespace std;
 
-
-/***
-    Args:
-        
-    Returns:
-        number (int) : random number in range 1-100
-***/
-int generateRandomNumber() {
-    // TODO: Return the random number in range 1 to 100
-    return 100;
+int createRandomNum() {
+	return rand() % 100 + 1;
 }
 
-
-/***
-    Args:
-        
-    Returns:
-        number (int) : the number that player guessed
-***/
 int getPlayerGuess() {
-    // TODO: Ask the player guest and return the player's number
-
-    return 1;
+	while (true) {
+		int guess;
+		cout<< endl << "Enter your guess (from 1 to 100): ";
+		cin >> guess;
+		
+		if (guess < 1 || guess > 100) {
+			cin.clear();
+			cin.ignore();
+			cout << "Nah. How about a number between 1 and 100?" << endl;
+		}
+		else {
+			return guess;
+		}
+	}
 }
 
-
-/***
-    Args:
-        number (int): answer number from player
-        randomNumber (int): the true number
-    Returns:
-        answer (string) : answer of computer after checking result
-***/
-string getAnswer(int number, int randomNumber) {
-    /*** 
-        TODO: check number with randomNumber and return the result.
-              If number is higher than randomNumber, the answer is "Your number is higher."
-              If number is lower than randomNumber, the answer is "Your number is lower."
-              If number is equal randomNumber, the answer is "Congratulation! You win."
-    ***/
-    string answer;
-
-    return answer;
+void printAns (int guess, int secret) {
+	if (guess > secret) {
+		cout << "Oh no it's too big! Try a smaller one!";
+	}
+	
+	else if (guess < secret) {
+		cout << "Nah i'm not that small! I'm bigger!";
+	}
+	
+	else {
+		cout << "Bingo! You guessed it right!!" << endl;
+	}
+	cout << endl;	
 }
 
-
-/***
-    Args:
-        answer (string): answer from computer after compare numbers
-    Returns:
-        result (bool) : player win or not
-***/
-bool checkSuccess(string answer) {
-    // TODO: return the result after checking that player guessed right or wrong
+void gamePlay() {
+    char playAgain;
+    int best = 0;
     
-    return true;
-}
+    do {
+        int secretNum = createRandomNum();
+        int guess;
+        int score = 10;
 
-
-/***
-    Args:
-        isContinued (char): player's choice
-    Returns:
-        result (bool) : continue playing or not
-***/
-bool checkContinuePlaying(char isContinued) {
-    // TODO: return result after checking player continue playing or not
-    bool result = false;
-
-    return result;
-}
-
-
-/***
-    Args:
+        cout << "Welcome to Guess It!" << endl;
         
-    Returns:
-        isContinues (char) : player's choice (continue playing or not)
-***/
-char getPlayerOpinion() {
-    // TODO: Ask the player about continue playing and return the player's choice
-    char isContinued;
+        do {
+            guess = getPlayerGuess();
+            if (guess != secretNum) {
+            	score--;
+			}
+            printAns(guess, secretNum);
+        } while (guess != secretNum);
 
-    return isContinued;
+		cout << "Your final score is: " << score << endl;
+		if (score > best) {
+			best = score;
+			cout << "New high score!" << endl;
+		}
+		cout << "High score: " << best << endl;
+        cout << endl << endl << "Wanna play again? (y/n): ";
+        cin >> playAgain;
+
+        cin.ignore();
+
+    } while (playAgain == 'y' || playAgain == 'Y');
+
+    cout << endl << "Thanks for playing! Goodbye!";
 }
-
-
-void playGuessIt() {
-    int randomNumber = generateRandomNumber();
-    int number;
-    string answer;
-    
-    do {
-        number = getPlayerGuess();
-        answer = getAnswer(number, randomNumber);
-        cout << answer << endl;
-    } while (!checkSuccess(answer));
-}
-
-int run() {
-    srand(time(0));
-    char isContinued;
-    do {
-        playGuessIt();
-        isContinued = getPlayerOpinion();
-    } while (checkContinuePlaying(isContinued));
-    return 0;
+int main() {
+	srand(time(0));
+	gamePlay();
+	return 0;
 }

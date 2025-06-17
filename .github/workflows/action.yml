@@ -1,8 +1,8 @@
 name: Test 7 Repo
 
 on:
-  pull_request:
-    branches: [ master, fixbugL6Painter ]
+  push:
+    branches: [ master ]
     paths-ignore:
       - '.github/workflows/**'
       - '**/mainTest.cpp'
